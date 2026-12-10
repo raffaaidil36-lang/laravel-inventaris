@@ -7,67 +7,71 @@ use App\Models\Barang;
 
 class BarangController extends Controller
 {
-    // 1. READ: Menampilkan semua data barang
     public function index()
     {
-        $barangs = Barang::all();
+        $barangs = Barang::latest()->get();
 
-        return view('barang.index', compact('barangs'));
+        // Data statistik untuk Small Box AdminLTE
+        $totalJenisBarang = $barangs->count();
+        $totalStok = $barangs->sum('stok');
+        $totalNilaiAset = $barangs->sum(fn ($item) => $item->stok * $item->harga);
+        $stokMenipis = $barangs->where('stok', '<=', 5)->count();
+
+        return view('barang.index', compact(
+            'barangs',
+            'totalJenisBarang',
+            'totalStok',
+            'totalNilaiAset',
+            'stokMenipis'
+        ));
     }
 
-    // 2. CREATE: Menampilkan form tambah barang
     public function create()
     {
         return view('barang.create');
     }
 
-    // 3. STORE: Menyimpan data barang baru ke database
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'kode_barang' => 'required|unique:barangs,kode_barang',
-            'nama_barang' => 'required',
-            'stok' => 'required|integer',
-            'harga' => 'required|numeric',
+            'nama_barang' => 'required|string|max:255',
+            'stok'        => 'required|integer|min:0',
+            'harga'       => 'required|numeric|min:0',
         ]);
 
-        Barang::create($request->all());
+        Barang::create($validated);
 
         return redirect()->route('barang.index')
             ->with('success', 'Data barang berhasil ditambahkan!');
     }
 
-    // 4. EDIT: Menampilkan form edit berdasarkan ID
     public function edit($id)
     {
         $barang = Barang::findOrFail($id);
-
         return view('barang.edit', compact('barang'));
     }
 
-    // 5. UPDATE: Memperbarui data di database
     public function update(Request $request, $id)
     {
         $barang = Barang::findOrFail($id);
 
-        $request->validate([
+        $validated = $request->validate([
             'kode_barang' => 'required|unique:barangs,kode_barang,' . $id,
-            'nama_barang' => 'required',
-            'stok' => 'required|integer',
-            'harga' => 'required|numeric',
+            'nama_barang' => 'required|string|max:255',
+            'stok'        => 'required|integer|min:0',
+            'harga'       => 'required|numeric|min:0',
         ]);
 
-        $barang->update($request->all());
+        $barang->update($validated);
 
         return redirect()->route('barang.index')
             ->with('success', 'Data barang berhasil diperbarui!');
     }
 
-    // 6. DELETE: Menghapus data dari database
     public function destroy($id)
     {
         $barang = Barang::findOrFail($id);
-
         $barang->delete();
 
         return redirect()->route('barang.index')

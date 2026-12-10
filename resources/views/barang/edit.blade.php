@@ -1,137 +1,73 @@
+@extends('adminlte::page')
 
-<!DOCTYPE html>
-<html lang="id">
+@section('title', 'Edit Barang')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+@section('content_header')
+    <h1>Edit Data Barang</h1>
+@stop
 
-    <title>Edit Barang</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-            background: #fdfdfd;
-        }
-
-        .form-group {
-            margin-bottom: 15px;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: bold;
-        }
-
-        input[type="text"],
-        input[type="number"] {
-            width: 100%;
-            max-width: 400px;
-            padding: 8px;
-            box-sizing: border-box;
-            border: 1px solid #cbd5e1;
-            border-radius: 4px;
-        }
-
-        .btn {
-            padding: 8px 16px;
-            background: #f59e0b;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        .back-link {
-            display: inline-block;
-            margin-top: 10px;
-            color: #64748b;
-            text-decoration: none;
-        }
-
-        .error {
-            color: red;
-            font-size: 14px;
-            margin-top: 5px;
-        }
-    </style>
-</head>
-
-<body>
-
-    <h2>Edit Data Barang</h2>
-
-    <form action="{{ route('barang.update', $barang->id) }}"
-        method="POST">
-
-        @csrf
-        @method('PUT')
-
-        <div class="form-group">
-            <label>Kode Barang:</label>
-
-            <input type="text"
-                name="kode_barang"
-                value="{{ old('kode_barang', $barang->kode_barang) }}"
-                required>
-
-            @error('kode_barang')
-                <div class="error">{{ $message }}</div>
-            @enderror
+@section('content')
+    <div class="card card-warning">
+        <div class="card-header">
+            <h3 class="card-title">Perbarui Informasi Barang</h3>
         </div>
 
-        <div class="form-group">
-            <label>Nama Barang:</label>
+        <form action="{{ route('barang.update', $barang->id) }}" method="POST">
+            @csrf
+            @method('PUT')
+            <div class="card-body">
+                <div class="form-group">
+                    <label for="kode_barang">Kode Barang</label>
+                    <input type="text" name="kode_barang" id="kode_barang"
+                           class="form-control @error('kode_barang') is-invalid @enderror"
+                           value="{{ old('kode_barang', $barang->kode_barang) }}" required>
+                    @error('kode_barang')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                    @enderror
+                </div>
 
-            <input type="text"
-                name="nama_barang"
-                value="{{ old('nama_barang', $barang->nama_barang) }}"
-                required>
+                <div class="form-group">
+                    <label for="nama_barang">Nama Barang</label>
+                    <input type="text" name="nama_barang" id="nama_barang"
+                           class="form-control @error('nama_barang') is-invalid @enderror"
+                           value="{{ old('nama_barang', $barang->nama_barang) }}" required>
+                    @error('nama_barang')
+                        <span class="invalid-feedback">{{ $message }}</span>
+                    @enderror
+                </div>
 
-            @error('nama_barang')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="stok">Stok</label>
+                            <input type="number" name="stok" id="stok" min="0"
+                                   class="form-control @error('stok') is-invalid @enderror"
+                                   value="{{ old('stok', $barang->stok) }}" required>
+                            @error('stok')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="harga">Harga Satuan (Rp)</label>
+                            <input type="number" name="harga" id="harga" min="0" step="0.01"
+                                   class="form-control @error('harga') is-invalid @enderror"
+                                   value="{{ old('harga', $barang->harga) }}" required>
+                            @error('harga')
+                                <span class="invalid-feedback">{{ $message }}</span>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        <div class="form-group">
-            <label>Stok:</label>
-
-            <input type="number"
-                name="stok"
-                value="{{ old('stok', $barang->stok) }}"
-                required>
-
-            @error('stok')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
-
-        <div class="form-group">
-            <label>Harga (Rp):</label>
-
-            <input type="number"
-                name="harga"
-                value="{{ old('harga', $barang->harga) }}"
-                step="0.01"
-                required>
-
-            @error('harga')
-                <div class="error">{{ $message }}</div>
-            @enderror
-        </div>
-
-        <button type="submit" class="btn">
-            Update Data
-        </button>
-
-    </form>
-
-    <a href="{{ route('barang.index') }}" class="back-link">
-        &larr; Kembali ke Daftar Barang
-    </a>
-
-</body>
-
-</html>
+            <div class="card-footer">
+                <button type="submit" class="btn btn-warning">
+                    <i class="fas fa-sync-alt mr-1"></i> Perbarui Data
+                </button>
+                <a href="{{ route('barang.index') }}" class="btn btn-secondary">Kembali</a>
+            </div>
+        </form>
+    </div>
+@stop
