@@ -190,17 +190,17 @@ return [
     */
 
     'use_route_url' => false,
-    'dashboard_url' => 'home',
+    'dashboard_url' => 'dahsboard',
     'logout_url' => 'logout',
 
     // The HTTP method spoofed on the logout form. Set it to 'GET' when your
     // logout route is not a POST one, or leave it as null to post the form.
 
-    'logout_method' => null,
+    'logout_method' => 'POST',
     'login_url' => 'login',
-    'register_url' => 'register',
-    'password_reset_url' => 'password/reset',
-    'password_email_url' => 'password/email',
+    'register_url' => 'null',
+    'password_reset_url' => 'null',
+    'password_email_url' => 'null',
     'profile_url' => false,
 
     /*
